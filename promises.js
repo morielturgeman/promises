@@ -9,8 +9,8 @@ function getData() {
 function processData(data) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
+          resolve('processedData1');
       console.log('Step 2: Data processed:', data);
-      resolve('processedData1');
     }, 1000);
   });
 }
