@@ -6,7 +6,6 @@ function getData() {
     }, 1000);
   });
 }
-
 function processData(data) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -15,7 +14,14 @@ function processData(data) {
     }, 1000);
   });
 }
-
+function parseData(data) {
+  return new Promise((resolve,reject)=> { 
+  setTimeout(() =>{
+  console.log('step 2.5: Data parsed: ',data);
+  resolve('data1');
+},1000);
+  });
+}
 function saveData(data) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -24,10 +30,9 @@ function saveData(data) {
     }, 1000);
   });
 }
-
-// Promise chaining
 getData()
-  .then((data) => processData(data))
+ .then((data) => processData(data))
+  .then((processData)=>parseData(processData))
   .then((processedData) => saveData(processedData))
   .then((savedData) =>
     console.log('All steps completed successfully:', savedData)
